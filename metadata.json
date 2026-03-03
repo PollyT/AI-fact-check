@@ -1,0 +1,7 @@
+{
+  "name": "Travel FactGuard",
+  "description": "A professional fact-checking tool for travel bloggers and readers to verify prices, addresses, dates, and service standards using real-time search grounding.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
