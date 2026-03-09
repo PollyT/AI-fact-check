@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 
 const locales = [
+  { id: 'auto', name: 'Auto-detect', flag: '🌐' },
   { id: 'en', name: 'English', flag: '🇺🇸' },
   { id: 'zh-TW', name: '繁體中文 (TW)', flag: '🇹🇼' },
   { id: 'zh-HK', name: '繁體中文 (HK)', flag: '🇭🇰' },
@@ -46,7 +47,7 @@ const App: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<string | null>(null);
   const [error, setError] = useState<ErrorState | null>(null);
-  const [selectedLocale, setSelectedLocale] = useState('zh-HK');
+  const [selectedLocale, setSelectedLocale] = useState('auto');
   const [isCopied, setIsCopied] = useState(false);
 
   // Batch States

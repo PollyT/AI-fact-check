@@ -20,7 +20,7 @@ export const performFactCheck = async (content: string, locale: string = 'en'): 
     'vi': 'Vietnamese'
   };
 
-  const targetLanguage = languageNames[locale] || 'English';
+  const targetLanguage = locale === 'auto' ? 'the same language as the input content' : (languageNames[locale] || 'English');
 
   const prompt = `
     You are an expert travel fact-checker. 
@@ -38,7 +38,7 @@ export const performFactCheck = async (content: string, locale: string = 'en'): 
     3. VERIFY: Compare findings and generate the report.
     
     CRITICAL INSTRUCTION: 
-    - Your entire response must be written in ${targetLanguage}.
+    - **LANGUAGE MATCHING**: Your entire response MUST be written in ${targetLanguage}. If "the same language as the input content" is specified, you must detect the language of the input (e.g., Traditional Chinese, Japanese, English) and use it for the entire report.
     - Do not skip any items if the input is a list of URLs or points.
     - If information is missing from the source but crucial for travel, mark it as "UNVERIFIABLE" but provide the "Actual Info" found via search.
     - Be decisive. If you find information that contradicts the claim, mark it as INCORRECT or OUTDATED.
